@@ -1,0 +1,99 @@
+@font-face { font-family: Christmas; src: url(fonts/mountains-of-christmas-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Kalam; src: url(fonts/kalam-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Kalam; src: url(fonts/kalam-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+
+:root { --red: #b3122a; --green: #145c33; --gold: #ffd23f; --cream: #fff8ea; --ink: #2a1520; --pink: #ff6fae; --teal: #25b8a6; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* Grandma's wallpaper: cabbage roses, in the pattern that was on sale. */
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); font: 400 1.05rem/1.45 Kalam, 'Comic Sans MS', cursive;
+  background-color: #f7b8c4;
+  background-image:
+    radial-gradient(circle at 25% 25%, #d8232f 0 5px, #ff6fae 6px 12px, #fff0 13px),
+    radial-gradient(circle at 75% 75%, #7b3fb5 0 5px, #c79aea 6px 12px, #fff0 13px),
+    radial-gradient(ellipse at 37% 32%, #1f8a44 0 4px, #fff0 5px),
+    radial-gradient(ellipse at 63% 68%, #1f8a44 0 4px, #fff0 5px),
+    repeating-linear-gradient(90deg, #fff0 0 35px, #ffe3a3 35px 45px);
+  background-size: 80px 80px, 80px 80px, 80px 80px, 80px 80px, 80px 80px;
+}
+
+header { position: relative; padding: 44px 16px 10px; text-align: center; }
+h1 {
+  display: inline-block; margin: 0; padding: 6px 34px 10px; background: var(--green); color: var(--gold);
+  font: 700 clamp(2.6rem, 9vw, 5rem)/1 Christmas, cursive; text-shadow: 3px 3px 0 var(--red);
+  border: 8px dashed var(--cream); outline: 8px solid var(--red); transform: rotate(-1.5deg);
+}
+.string { position: absolute; inset: 0 0 auto; height: 34px; overflow: hidden; background: linear-gradient(#123d22 0 4px, #fff0 4px); }
+.string::before, .string::after {
+  content: ''; position: absolute; inset: 0; background-size: 160px 34px;
+  background-image: radial-gradient(ellipse 7px 11px at 20px 16px, #d8232f 96%, #fff0), radial-gradient(ellipse 7px 11px at 100px 16px, #2c7be5 96%, #fff0);
+}
+.string::after { background-image: radial-gradient(ellipse 7px 11px at 60px 16px, #ffd23f 96%, #fff0), radial-gradient(ellipse 7px 11px at 140px 16px, #1f8a44 96%, #fff0); }
+
+main { display: grid; gap: 26px; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); max-width: 1240px; margin: 0 auto; padding: 22px 20px 60px; align-items: start; }
+.chair, .wall > * { min-width: 0; }
+.grandma { display: block; width: min(230px, 62%); margin: 0 auto -10px; }
+.speech {
+  position: relative; margin: 0 0 18px; padding: 16px 20px; background: var(--cream); font-size: 1.22rem; line-height: 1.35;
+  border: 4px solid var(--red); border-radius: 22px; overflow-wrap: anywhere;
+}
+.speech::before { content: ''; position: absolute; left: 50%; top: -15px; width: 22px; height: 22px; background: var(--cream); border: solid var(--red); border-width: 4px 0 0 4px; transform: translateX(-50%) rotate(45deg); }
+
+form { padding: 16px 18px 10px; background: var(--gold); border: 4px dotted var(--red); transform: rotate(.8deg); }
+label { display: block; font-weight: 700; }
+.field { display: flex; gap: 8px; margin-top: 4px; }
+input { flex: 1; min-width: 0; padding: 10px 12px; font: inherit; color: var(--ink); background: #fff; border: 3px solid var(--green); border-radius: 0; }
+button { padding: 10px 16px; font: 700 1.05rem/1.2 Kalam, cursive; color: #fff; background: var(--red); border: 0; border-bottom: 5px solid #75081a; cursor: pointer; }
+button:hover { background: #cb1a34; }
+button:active { transform: translateY(2px); border-bottom-width: 3px; }
+button:disabled { background: #6d5a60; border-color: #4a3b40; cursor: progress; }
+:focus-visible { outline: 4px solid #2c4fe5; outline-offset: 2px; }
+.small { margin: 6px 0; font-size: .95rem; }
+
+.steps { list-style: none; margin: 18px 0 0; padding: 0; }
+.steps li { margin: 0 0 6px; padding: 6px 12px; background: var(--cream); border-left: 10px solid var(--teal); overflow-wrap: anywhere; }
+.steps .swatch { display: inline-block; width: 16px; height: 16px; margin-right: 4px; border-radius: 50%; vertical-align: -2px; border: 1px solid #0005; }
+
+/* The wood panelling behind the clothes hanger. */
+.hanger { position: relative; padding: 34px 14px 20px; min-height: 300px; border: 12px solid #5b2f14; background: repeating-linear-gradient(90deg, #a5642f 0 58px, #7a451d 58px 62px, #b06c34 62px 118px, #7a451d 118px 122px); }
+.hanger::before { content: ''; position: absolute; top: 0; left: 50%; width: 8px; height: 40px; background: #c9ced6; transform: translateX(-50%); }
+.empty { margin: 90px auto 0; width: fit-content; padding: 10px 20px; background: var(--cream); font-size: 1.2rem; }
+.sweater { position: relative; display: block; width: 100%; height: auto; transform: rotate(-1.2deg); }
+
+.knitting .row { opacity: 0; animation: cast-on .01s linear forwards; animation-delay: calc(var(--n) * 55ms); }
+.knitting .backing { opacity: 0; animation: cast-on .5s linear 3.4s forwards; }
+.knitting .shade { animation-name: shade; }
+.knitting .extra { opacity: 0; animation: cast-on .4s linear 3.7s forwards; }
+@keyframes cast-on { to { opacity: 1; } }
+@keyframes shade { to { opacity: .45; } }
+.tag { margin: 22px 0 0 auto; padding: 18px 22px 12px; background: var(--cream); border: 4px solid var(--green); border-top-width: 16px; }
+.tag h2 { margin: 0 0 8px; font: 700 2rem/1.1 Christmas, cursive; color: var(--red); overflow-wrap: anywhere; }
+#reasons { margin: 0; padding: 0; list-style: none; columns: 2 280px; column-gap: 28px; }
+#reasons li { break-inside: avoid; margin-bottom: 12px; }
+#reasons b { display: block; font-size: .95rem; color: var(--green); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .string::before { animation: blink 1.6s steps(1) infinite; }
+  .string::after { animation: blink 1.6s steps(1) .8s infinite; }
+  .finished .bulb ellipse:first-of-type { animation: blink 1.6s steps(1) calc(var(--i) * .4s) infinite; }
+  .working .needle { transform-origin: 120px 205px; animation: click .32s ease-in-out infinite alternate; }
+  .working .needle.right { animation-direction: alternate-reverse; }
+  .eyes { transform-origin: 120px 107px; animation: wink 5s infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .knitting .row, .knitting .backing, .knitting .extra { opacity: 1; animation: none; }
+  .knitting .shade { opacity: .45; }
+}
+@keyframes blink { 50% { filter: brightness(.42); } }
+@keyframes click { to { transform: rotate(9deg); } }
+@keyframes wink { 0%, 95%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 14px 14px 40px; }
+  .grandma { width: 150px; }
+  .hanger { padding: 26px 4px 12px; border-width: 8px; min-height: 0; }
+  .empty { margin: 30px auto 20px; }
+}

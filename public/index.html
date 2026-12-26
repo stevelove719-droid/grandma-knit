@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grandma Knit</title>
+<meta name="description" content="Grandma reads your GitHub year and knits you an ugly sweater about it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23d8232f'/%3E%3Cpath d='M2 6q6 5 12 0M2 10q6 5 12 0M5 2q5 6 0 12' stroke='%23fff8ea' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="string" aria-hidden="true"></div>
+  <h1>Grandma Knit</h1>
+</header>
+
+<main>
+  <section class="chair" aria-label="Grandma">
+    <svg class="grandma" viewBox="0 0 240 250" aria-hidden="true">
+      <path d="M22 250V96q0-70 98-70t98 70v154z" fill="#7b3fb5"/>
+      <path d="M22 250V96q0-70 98-70t98 70v154" fill="none" stroke="#ffd23f" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/>
+      <path d="M48 250q0-88 72-88t72 88z" fill="#1f8a44"/>
+      <path d="M96 168l24 40 24-40z" fill="#fff8ea"/>
+      <g fill="#ffd23f"><circle cx="120" cy="222" r="5"/><circle cx="120" cy="240" r="5"/></g>
+      <circle cx="120" cy="40" r="24" fill="#dfe3ea"/>
+      <circle cx="120" cy="100" r="56" fill="#dfe3ea"/>
+      <path d="M76 104q0-46 44-46t44 46q0 58-44 58t-44-58z" fill="#f3c7a6"/>
+      <path d="M74 92q18-34 46-34t46 34q-22-16-46-16T74 92z" fill="#eef0f4"/>
+      <g fill="#ff6fae" opacity=".55"><circle cx="91" cy="126" r="9"/><circle cx="149" cy="126" r="9"/></g>
+      <g class="eyes" fill="#1d1a22"><circle cx="101" cy="107" r="4"/><circle cx="139" cy="107" r="4"/></g>
+      <g fill="none" stroke="#d8232f" stroke-width="4"><circle cx="101" cy="107" r="15"/><circle cx="139" cy="107" r="15"/><path d="M116 105q4-4 8 0M86 104l-12-6M154 104l12-6"/></g>
+      <path d="M120 112q-5 9 1 11" fill="none" stroke="#c98d66" stroke-width="3" stroke-linecap="round"/>
+      <path d="M104 137q16 13 32 0" fill="none" stroke="#a3283a" stroke-width="4" stroke-linecap="round"/>
+      <g class="needle left"><path d="M66 236l70-46" stroke="#e9ddc4" stroke-width="5" stroke-linecap="round"/><circle cx="66" cy="236" r="6" fill="#d8232f"/></g>
+      <g class="needle right"><path d="M174 236l-70-46" stroke="#e9ddc4" stroke-width="5" stroke-linecap="round"/><circle cx="174" cy="236" r="6" fill="#d8232f"/></g>
+      <path d="M92 204h56v40q-7 6-14 0t-14 0-14 0-14 0z" fill="#ff6fae"/>
+      <path d="M94 212l8 6 8-6 8 6 8-6 8 6 8-6 5 4M94 224l8 6 8-6 8 6 8-6 8 6 8-6 5 4" fill="none" stroke="#fff8ea" stroke-width="3"/>
+      <circle cx="78" cy="222" r="14" fill="#f3c7a6"/><circle cx="162" cy="222" r="14" fill="#f3c7a6"/>
+    </svg>
+    <p class="speech" id="speech" role="status">Tell me who you are on GitHub, dear. I'll read what you did all year and knit you something nice.</p>
+    <form id="form">
+      <label for="login">Your GitHub username</label>
+      <div class="field">
+        <input id="login" name="login" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="39" required>
+        <button>Knit it</button>
+      </div>
+      <p class="small">She reads public work only.</p>
+    </form>
+    <ol class="steps" id="steps" aria-label="What Grandma has done so far"></ol>
+  </section>
+
+  <section class="wall" aria-label="Your sweater">
+    <div class="hanger" id="hanger"><p class="empty">Your sweater goes here.</p></div>
+    <div class="tag" id="tag" hidden>
+      <h2 id="tag-title"></h2>
+      <ul id="reasons"></ul>
+      <div class="actions">
+        <button type="button" id="save">Save the picture</button>
+        <button type="button" id="copy">Copy a link</button>
+      </div>
+      <p class="small" id="made"></p>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

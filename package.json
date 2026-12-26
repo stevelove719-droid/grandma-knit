@@ -1,0 +1,19 @@
+{
+  "name": "grandma-knit",
+  "version": "1.0.0",
+  "description": "An agent who reads your GitHub year and knits you an ugly sweater about it. Runs on a Fly.io Sprite.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node demo.mjs",
+    "test": "node --test test/grandma.test.mjs"
+  },
+  "optionalDependencies": {
+    "@sentry/node": "^11.29.0"
+  }
+}
