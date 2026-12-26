@@ -37,8 +37,8 @@ Inside the Sprite, replace the address with your repository's:
 
 ```
 git clone https://github.com/YOU/grandma-knit.git && cd grandma-knit
-sprite-env services create web --cmd node --args "server.mjs" --dir "$PWD" --http-port 3000
-curl localhost:3000/api/health
+sprite-env services create http --cmd node --args server.mjs --env PORT=8080 --dir "$PWD" --http-port 8080
+curl localhost:8080/api/health
 ```
 
 The last command should say `"github":true`. Leave the console, make the page public, and get its address:

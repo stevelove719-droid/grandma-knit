@@ -42,12 +42,12 @@ test('every motif is 13 by 13 in known yarn, and shows up on every body colour',
 });
 
 test('connections are found wherever the gateway lists them, and no key is sent', async () => {
-  const answer = { connected: [{ provider: 'github', gateway_base_url: 'https://api.sprites.dev/v1/gateway/github/conn_1/' }], more: { x: { gateway_base_url: 'https://api.sprites.dev/v1/gateway/openrouter/conn_2' } }, available: [{ setup_url: 'x' }] };
-  assert.deepEqual(readConnections(answer), { github: 'https://api.sprites.dev/v1/gateway/github/conn_1', openrouter: 'https://api.sprites.dev/v1/gateway/openrouter/conn_2' });
+  const answer = { connections: [{ provider: 'github', gateway_base_url: 'http://sprite.internal/v1/gateway/github/conn_1/' }, { provider: 'openrouter', gateway_base_url: 'http://sprite.internal/v1/gateway/openrouter/conn_2' }], restricted: [{ provider: 'slack', gateway_base_url: 'http://sprite.internal/v1/gateway/slack/conn_3' }], available: [{ setup_url: 'x' }] };
+  assert.deepEqual(readConnections(answer), { github: 'http://sprite.internal/v1/gateway/github/conn_1', openrouter: 'http://sprite.internal/v1/gateway/openrouter/conn_2' });
   const seen = [];
   const gateway = createGateway({ env: {}, fetch: async (url, init) => { seen.push([url, init]); return json(url.endsWith('/list') ? answer : {}); } });
   await gateway.request('github', '/users/sam');
-  assert.equal(seen[1][0], 'https://api.sprites.dev/v1/gateway/github/conn_1/users/sam');
+  assert.equal(seen[1][0], 'http://sprite.internal/v1/gateway/github/conn_1/users/sam');
   assert.ok(!Object.keys(seen[1][1].headers).some((h) => /auth/i.test(h)));
   await assert.rejects(createGateway({ env: {}, fetch: async () => json({}) }).request('github', '/'), { code: 'NOT_CONNECTED' });
 });
