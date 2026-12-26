@@ -10,8 +10,8 @@ import { drawSweater } from './lib/knit.mjs';
 import { createMemory, sinceLastTime } from './lib/memory.mjs';
 
 const PUBLIC = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
-const FILES = new Set(['index.html', 'style.css', 'app.js', 'fonts/kalam-latin-400-normal.woff2', 'fonts/kalam-latin-700-normal.woff2', 'fonts/mountains-of-christmas-latin-700-normal.woff2']);
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2' };
+const FILES = new Set(['index.html', 'style.css', 'app.js', 'demo.mp4', 'fonts/kalam-latin-400-normal.woff2', 'fonts/kalam-latin-700-normal.woff2', 'fonts/mountains-of-christmas-latin-700-normal.woff2']);
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
 const LOGIN = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 const HEADERS = {
   'content-security-policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",

@@ -2,6 +2,10 @@
 
 Type a GitHub username. Grandma puts on her glasses, reads that person's public year, and knits an ugly holiday sweater about it. An owl for the commits at 3 AM. A headstone for the projects left behind. A fruitcake for the repository they kept going back to.
 
+![A knitted sweater with a tree, an owl, a headstone, a fruitcake, a bug and a crab](docs/sweater.png)
+
+**[Get your own sweater](https://grandma-knit-cal7m.sprites.app)** or [watch the 38-second demo](https://grandma-knit-cal7m.sprites.app/demo.mp4).
+
 Made for Fly.io Hack-mas 2026. She runs on a [Sprite](https://sprites.dev) and reads GitHub through a Sprites connector.
 
 ## How she works
